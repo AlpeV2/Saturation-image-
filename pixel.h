@@ -3,10 +3,11 @@
 
 enum Direction {Nord = 0, Sud  = 1, Ouest = 2, Est = 3}; //enum des differents direction possible
 
+
 class Pixel{
     
     public : 
-    unsigned char intensite_lumineuse; //0 à 255
+    unsigned int intensite_lumineuse; //0 à 255
     double capacite[6];
     double flot[6];
 
