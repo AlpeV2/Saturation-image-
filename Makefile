@@ -1,5 +1,5 @@
-prog.exe :main.o graphe.o element.o
-	g++ -Wall -o prog.exe main.o graphe.o element.o
+prog.exe :main.o graphe.o pixel.o
+	g++ -Wall -o prog.exe main.o graphe.o pixel.o
 
 graphe.o : graphe.cpp
 	g++ -Wall -c graphe.cpp
@@ -7,8 +7,8 @@ graphe.o : graphe.cpp
 main.o:	main.cpp
 	g++ -Wall -c main.cpp
 
-element.o : element.cpp
-	g++ -Wall -c element.cpp
+pixel.o : pixel.cpp
+	g++ -Wall -c pixel.cpp
 
 clean :
 	rm -f *.o ; rm -f *.exe

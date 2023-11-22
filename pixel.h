@@ -1,17 +1,19 @@
 #ifndef _PIXEL_
 #define _PIXEL_
 
-
+enum Direction {Nord = 0, Sud  = 1, Ouest = 2, Est = 3}; //enum des differents direction possible
 
 class Pixel{
     
     public : 
-    unsigned int intensite_lumineuse; //0 à 255
+    unsigned char intensite_lumineuse; //0 à 255
+    double capacite[6];
+    double flot[6];
 
 
-    enum Direction {Nord = 0, Sud  = 1, Ouest = 2, Est = 3}; //enum des differents direction possible
-    void capacite_arc();
-    void flot_arc();
+    Pixel();    
+    void capacite_arc(Direction d);
+    void flot_arc(Direction d);
 
     private : 
 
