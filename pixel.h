@@ -1,7 +1,7 @@
 #ifndef _PIXEL_
 #define _PIXEL_
 
-enum Direction {Nord = 0, Sud  = 1, Ouest = 2, Est = 3}; //enum des differents direction possible
+enum Direction {Nord = 0, Sud  = 1, Ouest = 2, Est = 3, Source = 4, Puits = 5}; //enum des differents direction possible
 
 
 class Pixel{

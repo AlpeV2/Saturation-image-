@@ -8,11 +8,15 @@ class graphe{
     int L, C; //ligne et colonnes lu par le fichier;
     Pixel * tableau; //[L*C];
     int intensite_max ;
+    
     graphe(const char * nomFichier);
+    ~graphe();
     
-    
+    void afficher_valeur() const;
 
+    int get_coord(int x, int y);
 
+    int get_voisin(int i,int j,Direction d);
 
     private : 
 
