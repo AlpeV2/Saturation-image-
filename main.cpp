@@ -10,7 +10,7 @@ using namespace std;
 int main (void)
 {
     graphe test("feep.ascii.pgm");
-    test.afficher_valeur();
-
+    //test.afficher_valeur();
+    test.calcul_capacite();
     return 0;
 }

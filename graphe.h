@@ -18,6 +18,8 @@ class graphe{
 
     int get_voisin(int i,int j,Direction d);
 
+    void calcul_capacite();
+
     private : 
 
 }; 
