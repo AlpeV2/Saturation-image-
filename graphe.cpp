@@ -5,9 +5,8 @@
 #include"pixel.h"
 #include<queue>
 #include"math.h"
-#include <vector>
 
-
+#include<stdlib.h>
 
 using namespace std;
 
@@ -58,6 +57,82 @@ int graphe::get_coord(int i, int j)
     return i*C+j;
 }
 
+
+int graphe::get_voisins(int k,Direction o)
+{
+    switch (o) {
+
+        case Nord:
+
+            if (k<=C-1){
+
+                return -1;
+            }
+            else{
+
+                return k-C;
+
+            }
+
+            break;
+
+        case Sud:
+
+            if (k>=C*(L-1)){
+
+                return -1;
+
+            }
+
+            else{
+
+                return k+C;
+
+            }
+
+            break;
+
+        case Est:
+
+            if (k%C==C-1){
+
+                return -1;
+
+            }
+
+            else{
+
+                return k+1;
+
+            }
+
+            break;
+
+        case Ouest:
+
+            if (k%C==0){
+
+                return -1;
+
+            }
+
+            else{
+
+                return k-1;
+
+            }
+
+            break;
+
+        default:
+
+            cout<<"Mauvaise orientation";
+
+            return -1;
+
+        }
+        
+}
 
 int graphe::get_voisin(int i,int j,Direction d)
 {
@@ -150,45 +225,63 @@ void graphe::calcul_capacite(){
 vector<int> graphe::trouver_chemin()
 {
     int c = 0;
-    bool visite[L*C];
+    bool visite[L*C];int pere[L*C];
+    vector<int> chemin;
+    queue<int> file;
     for(int i=0;i<L*C;i++)
     {
         visite[i]=false;
-    }
-    int pere[L*C];
-    vector<int> chemin;
-    queue<int> file;
-    int file[L*C];
-    for(int i=0;i<L;i++)
-    {
-        for(int j=0;j<C;j++)
-        {
-            c=get_coord(i,j);
-            if(tableau[c].capacite[Source]==tableau[c].flot[Source])
-            {
-                return ;
-            }
-        }
+        pere[i]=-1;
     }
     
+    
+   
+    
+    int voisin;
+    int dernier;
+    Direction d;
+    
+    file.push(0);
+    while(!file.empty()){
+        //met en true le visité
+        visite[file.front()]=true;
+        if(tableau[file.front()].capacite[Puits]> tableau[file.front()].flot[Puits])
+        {
+            break;
+        }
+        for(int k=0;k<4;k++)
+        {
+            d=static_cast<Direction>(k);
+            if((d!=-1) && ((tableau[c].flot[k]<tableau[c].capacite[k])))
+            {
+                voisin=get_voisins(file.front(),d);
+                if(visite[voisin]==false)
+                {
+                    file.push(voisin);
+                    pere[c]=file.front();
+                }
+                    
+                
+            }
+        }
+        dernier=file.front();
+        file.pop();
+    }
+    int i=0;
+    while(dernier!=-1)
+    {
+        
+        chemin[i]=dernier;
+        dernier=pere[dernier];
+        i++;
+    }
+
+            
+
 
     
     return chemin;
-    /*
-    int pixel_vu;
-    int c= 0;
-    for(int i = 0;i<L;i++)
-    {
-        for(int j=0; j<C;j++)
-        {
-            c = get_coord(i,j);
-            //pere.push(&tableau[c]);
-            tableau[c].flot[4]=min(tableau[c].capacite[4],tableau[c].capacite[5]);
-            tableau[c].flot[5]=min(tableau[c].capacite[4],tableau[c].capacite[5]);
-            
-        }
-    }
-    */
+   
     
 
 }
