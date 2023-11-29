@@ -1,13 +1,16 @@
 #ifndef _GRAPHE_
 #define _GRAPHE_
 #include"pixel.h"
+#include<queue>
 
 class graphe{
 
     public : 
     int L, C; //ligne et colonnes lu par le fichier;
     Pixel * tableau; //[L*C];
-    int intensite_max ;
+    int intensite_max ; 
+    
+
     
     graphe(const char * nomFichier);
     ~graphe();
@@ -19,6 +22,8 @@ class graphe{
     int get_voisin(int i,int j,Direction d);
 
     void calcul_capacite();
+
+    vector<int> trouver_chemin();
 
     private : 
 

@@ -3,7 +3,12 @@
 #include<string.h>
 #include <fstream>
 #include"pixel.h"
+#include<queue>
 #include"math.h"
+#include <vector>
+
+
+
 using namespace std;
 
 graphe::graphe(const char * nomFichier) 
@@ -141,3 +146,49 @@ void graphe::calcul_capacite(){
     }
 }
 
+
+vector<int> graphe::trouver_chemin()
+{
+    int c = 0;
+    bool visite[L*C];
+    for(int i=0;i<L*C;i++)
+    {
+        visite[i]=false;
+    }
+    int pere[L*C];
+    vector<int> chemin;
+    queue<int> file;
+    int file[L*C];
+    for(int i=0;i<L;i++)
+    {
+        for(int j=0;j<C;j++)
+        {
+            c=get_coord(i,j);
+            if(tableau[c].capacite[Source]==tableau[c].flot[Source])
+            {
+                return ;
+            }
+        }
+    }
+    
+
+    
+    return chemin;
+    /*
+    int pixel_vu;
+    int c= 0;
+    for(int i = 0;i<L;i++)
+    {
+        for(int j=0; j<C;j++)
+        {
+            c = get_coord(i,j);
+            //pere.push(&tableau[c]);
+            tableau[c].flot[4]=min(tableau[c].capacite[4],tableau[c].capacite[5]);
+            tableau[c].flot[5]=min(tableau[c].capacite[4],tableau[c].capacite[5]);
+            
+        }
+    }
+    */
+    
+
+}

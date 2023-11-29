@@ -11,6 +11,7 @@ class Pixel{
     unsigned int intensite_lumineuse; //0 à 255
     double capacite[6];
     double flot[6];
+    bool est_passe;
 
 
     Pixel();    
