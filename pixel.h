@@ -2,27 +2,39 @@
 #define _PIXEL_
 
 enum Direction {Nord = 0, Sud  = 1, Ouest = 2, Est = 3, Source = 4, Puits = 5}; //enum des differents direction possible
-const double ecart_type=25.0;
-const double alpha=2.0;
+const double ecart_type=30.0;   //ecart-type
+const double alpha=2.0;         //alpah
 
 
 class Pixel{
     
-    public : 
-    unsigned int intensite_lumineuse; //0 à 255
-    double capacite[6];
-    double flot[6];
-    bool est_passe;
+    public :
+    
+    Pixel();  
+    
+    //retourne l'intensite du pixel
+    unsigned int get_intensite();
+    
+    //parametrer l'intensite
+    void set_intensite(int i);
+    
+    //retourne la capacite
+    double get_capacite(Direction d);
+    
+    //parametrer la capacite
+    void set_capacite(double i, Direction d);
+    
+    //retourne le flot
+    double get_flot(Direction d);
 
-
-    Pixel();    
-    void capacite_arc(Direction d);
-    void flot_arc(Direction d);
+    //parametrer le flot
+    void set_flot(double i,Direction d );
 
     private : 
-
-
-
+    
+    unsigned int intensite_lumineuse; //0 à 255
+    double capacite[6]; //Nord, Sud, Ouest, Est, Source, Puits
+    double flot[6]; //Nord, Sud, Ouest, Est, Source, Puits
 };
 
 #endif
