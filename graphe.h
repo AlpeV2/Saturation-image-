@@ -45,16 +45,22 @@ class Graphe{
     //calcul du flot entre un pixel p et q via une direction
     double flot_arc(int p1, int p2);
 
+    //rennvoie la direction oppose de la coordonne donne
     Direction inverser_coord(Direction d);
 
+    //renvoie la direction du voisin de p1 
     Direction voisin_orientation(int p1 , int p2);
 
+    //remplit les flots en fonctions des capacites et des chemins
     void remplir_tout_ces_flot();
 
+    //appel remplir_tout_ces_flots
     void remplir_flot();
 
-    void modif_capacite();
+    //modifie l'intensite pour la mettre soit a 0 ou bien a 255
+    void modif_intensite();
 
+    //permet de créer l'image via le tableau d'intensite modifie
     void creation_image();
 
     private : 

@@ -12,8 +12,6 @@ Pixel::Pixel()
     }
 }
 
-
-
 double Pixel::get_capacite(Direction d)
 {
     return capacite[d];
@@ -34,8 +32,7 @@ void Pixel::set_flot(double i, Direction d)
     flot[d]=i;
 }
 
-
-unsigned int Pixel::get_intensite()
+int Pixel::get_intensite()
 {
     return intensite_lumineuse;
 }
