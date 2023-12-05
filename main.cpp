@@ -9,8 +9,7 @@ using namespace std;
 
 int main (void)
 {
-    Graphe test("baboon.reduced.pgm");
-    //test.afficher_valeur();
+    Graphe test("test.ascii.pgm");
     test.calcul_capacite();
     test.remplir_flot();
     test.modif_intensite();
