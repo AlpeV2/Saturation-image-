@@ -2,8 +2,8 @@
 #define _PIXEL_
 
 enum Direction {Nord = 0, Sud  = 1, Ouest = 2, Est = 3, Source = 4, Puits = 5}; //enum des differents direction possible
-const double ecart_type=30.0;   //ecart-type
-const double alpha=2.0;         //alpah
+const double ecart_type=5.0;   //ecart-type
+const double alpha=400.0;         //alpah
 
 
 class Pixel{

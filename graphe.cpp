@@ -3,13 +3,14 @@
 #include<string.h>
 #include <fstream>
 #include<queue>
+#include<algorithm>
 #include"math.h"
 #include"pixel.h"
 #include"graphe.h"
 
 using namespace std;
 
-graphe::graphe(const char * nomFichier) 
+Graphe::Graphe(const char * nomFichier) 
 {
     int valeurs = 0; //valeur du pixel qu'on va inseré dans le tableau d'intensité
     
@@ -33,12 +34,12 @@ graphe::graphe(const char * nomFichier)
     ifs.close();
 }
 
-graphe::~graphe()
+Graphe::~Graphe()
 {
 
 }
 
-void graphe::afficher_valeur()const{
+void Graphe::afficher_valeur()const{
 
     cout<<"Les Colonnes "<<C<<endl;
     cout<<"Les Lignes "<<L<<endl;
@@ -57,13 +58,13 @@ void graphe::afficher_valeur()const{
 
 
 
-int graphe::get_coord(int i, int j)
+int Graphe::get_coord(int i, int j)
 {
     return i*C+j;
 }
 
 
-int graphe::get_voisins(int k,Direction o)
+int Graphe::get_voisins(int k,Direction o)
 {
     switch (o) {
         case Nord:
@@ -104,7 +105,7 @@ int graphe::get_voisins(int k,Direction o)
         }
 }
 
-int graphe::get_voisin(int i,int j,Direction d)
+int Graphe::get_voisin(int i,int j,Direction d)
 {
     int c=0;
     switch (d){
@@ -167,10 +168,11 @@ int graphe::get_voisin(int i,int j,Direction d)
      }
         
 }
-void graphe::calcul_capacite(){
+void Graphe::calcul_capacite(){
     int c=0;
     int v=0;
     Direction o;
+    double exp_capacite = 0;
     for(int i=0;i<L;i++)
     {
         for(int j=0;j<C;j++)
@@ -182,16 +184,24 @@ void graphe::calcul_capacite(){
                 v=get_voisin(i,j,o);
                 if(v!=-1)
                 {
-                    this->tableau[c].set_capacite((-(tableau[c].get_intensite())-(tableau[v].get_intensite())*(tableau[v].get_intensite()))/2.0*ecart_type,o);
+                    //tableau[c].set_capacite(exp(-(tableau[c].get_intensite())-((tableau[v].get_intensite())*(tableau[v].get_intensite())))/(2.0*(ecart_type*ecart_type)),o);
+                    exp_capacite = pow(tableau[i].get_intensite()-tableau[v].get_intensite(),2)/(2*pow(ecart_type,2));
+                    exp_capacite = exp(-exp_capacite);
+                    tableau[c].set_capacite(exp_capacite,o);
+                    cout<<"set capacite : "<<tableau[c].get_capacite(o)<<endl;
                 }    
             }
-            this->tableau[c].set_capacite((-alpha*log((255.0-tableau[c].get_intensite())/255.0)),Source);
-            this->tableau[c].set_capacite((-alpha*log((tableau[c].get_intensite())/255.0)),Puits);
+            //tableau[c].set_capacite((-alpha*log((255.0-tableau[c].get_intensite())/255.0)),Source);
+            //tableau[c].set_capacite((-alpha*log((tableau[c].get_intensite())/255.0)),Puits);
+            tableau[c].set_capacite((-alpha*log((255-tableau[c].get_intensite())/255.0)),Source);
+            cout<<"set capacite : "<<tableau[c].get_capacite(Source);
+            tableau[c].set_capacite((-alpha*log((tableau[i].get_intensite())/255.0)),Puits);
+            cout<<"set capacite : "<<tableau[c].get_capacite(Puits);
         }
     }
 }
 
-vector<int> graphe::trouver_chemin(){
+vector<int> Graphe::trouver_chemin(){
 
     vector<int> chemin;         //le vector du chemin a prendre
     bool visite [L*C];          //le tableau de pixel pour savoir si ils ont deja ete visite
@@ -204,7 +214,7 @@ vector<int> graphe::trouver_chemin(){
     {
         visite[i] = false;
         predeceseur[i] = -1;
-        if(tableau[i].get_capacite(Source)!=tableau[i].get_flot(Source))
+        if(tableau[i].get_capacite(Source)>tableau[i].get_flot(Source))
         {
             file.push(i);
         }
@@ -214,6 +224,7 @@ vector<int> graphe::trouver_chemin(){
     while(!file.empty())
     {
         temp = file.front();
+        file.pop();
         //cout << "temp : " << temp << endl;
         //cout << "temp cas puit " << tableau[temp].get_capacite(Puits)<<endl;
 
@@ -229,18 +240,22 @@ vector<int> graphe::trouver_chemin(){
     {
 
         o = static_cast<Direction>(k);
-        if(tableau[temp].get_capacite(o) > tableau[temp].get_flot(o) && !visite[temp] && get_voisins(temp,o) != -1)
+        if(tableau[temp].get_capacite(o) > tableau[temp].get_flot(o) && get_voisins(temp,o) != -1 && !visite[get_voisins(temp,o)])
         {
+            
             file.push(get_voisins(temp,o));
             predeceseur[get_voisins(temp,o)] = temp;
+            visite[get_voisins(temp,o)] = true;
         }
 
     }
     visite[temp] = true;
 
-    file.pop();
     }
-
+    if(!(tableau[temp].get_capacite(Puits) >tableau[temp].get_flot(Puits)))
+    {
+        temp = -1;
+    }
     while(temp > -1)
     {
         chemin.push_back(temp);
@@ -250,7 +265,7 @@ vector<int> graphe::trouver_chemin(){
 }
 
 
-Direction graphe::voisin_orientation (int indice_pere, int indice_fils){
+Direction Graphe::voisin_orientation (int indice_pere, int indice_fils){
     Direction d;
     int indice_potentiel;
     for (int i=0; i<4; i++){
@@ -268,7 +283,7 @@ Direction graphe::voisin_orientation (int indice_pere, int indice_fils){
     }
 }
 
-Direction graphe::inverser_coord(Direction d)
+Direction Graphe::inverser_coord(Direction d)
 {
     switch (d)
     {
@@ -299,7 +314,7 @@ Direction graphe::inverser_coord(Direction d)
 }
 
 
-double graphe::flot_arc(int p1, int p2)
+double Graphe::flot_arc(int p1, int p2)
 {
     Direction d  = voisin_orientation(p1, p2); 
     Direction d_oppose = inverser_coord(d);
@@ -309,91 +324,69 @@ double graphe::flot_arc(int p1, int p2)
     }
     else
     {
-       return tableau[p1].get_capacite(d) - tableau[p1].get_flot(d) + tableau[p2].get_flot(d_oppose);
+        cout<<"flot retourne : "<<tableau[p1].get_capacite(d) - tableau[p1].get_flot(d) + tableau[p2].get_flot(d_oppose)<<endl;
+        return tableau[p1].get_capacite(d) - tableau[p1].get_flot(d) + tableau[p2].get_flot(d_oppose);
     }
 
 
 }
 
 
-
-
-void graphe::remplir_tout_ces_flot()
+void Graphe::remplir_tout_ces_flot()
 {
     
     vector<int>chemin; 
     vector<double>potentiel_min;
     double minimum = 0;
-    int indice_pix = 0;
     double capa_s = 0;
     double capa_p = 0;
-
-    for(int i =0;i<9;i++)//erreur a partir du chemin 6...? pas compris
+    
+    
+    //while(trouver_chemin().size()>0)
+    for(int k = 0 ;k< 10 ; k++)
     {
         minimum = 0;
-        indice_pix = 0;
         capa_s = 0;
         capa_p = 0;
+        chemin.clear();
+        potentiel_min.clear();
         chemin = trouver_chemin();
         
-        cout<<"-------chemin "<<i<<" --------"<<endl;
+        cout<<"-------chemin "<<1+k<<" --------"<<endl;
+
+        capa_s = tableau[chemin.front()].get_capacite(Puits) -  tableau[chemin.front()].get_flot(Puits);  
+        capa_p = tableau[chemin.back()].get_capacite(Source) - tableau[chemin.front()].get_flot(Source);
+        minimum = min(capa_p ,capa_s); 
+        potentiel_min.push_back(minimum);
+
         if(chemin.size()==1)
         {
-            //cout<<"1 seul pixel "<<endl;
-            indice_pix = chemin.front();
-            capa_s = tableau[indice_pix].get_capacite(Source);  
-            capa_p = tableau[indice_pix].get_capacite(Puits);
-            
-            double mini = min(capa_p,capa_s);
             //cout<<"mini est "<<mini<<endl;
-            tableau[indice_pix].set_flot(mini,Source);
-            tableau[indice_pix].set_flot(mini,Puits);
-
-            cout<<"valeur flot : "<<mini<<" chemin : "<<tableau[indice_pix].get_intensite()<<endl;
+            tableau[chemin.front()].set_flot(minimum + tableau[chemin.front()].get_flot(Source),Source);
+            tableau[chemin.front()].set_flot(minimum + tableau[chemin.front()].get_flot(Puits),Puits);
+            cout<<"valeur flot : "<<minimum<<" chemin : "<<tableau[chemin.front()].get_intensite()<<endl;
 
         }   
         else
         {
-            capa_p = tableau[chemin.front()].get_capacite(Puits);
-            capa_s = tableau[chemin.back()].get_capacite(Source);
-            minimum = min(capa_p,capa_s);
-            for(long unsigned int i = 0 ; i <chemin.size() -1; i++ )
+            for(long unsigned int i = chemin.size() -1 ; i > 0 ; i-- )
             {
-                potentiel_min.push_back(flot_arc(chemin[i], chemin[i+1])); 
-
+                potentiel_min.push_back(flot_arc(chemin[i], chemin[i-1])); 
             }
-            for(long unsigned int i = 0 ; i <potentiel_min.size(); i++ )
-            {
-                if(potentiel_min[i]<minimum)
-                {
-                    minimum = potentiel_min[i];
-                }
-
-            }
+            minimum = *min_element(potentiel_min.begin(), potentiel_min.end());
+            
             //cout<<"minimu est "<<minimum<<endl;
-            for(long unsigned int i = 0;i<chemin.size();i++)
+            tableau[chemin.front()].set_flot(minimum + tableau[chemin.front()].get_flot(Puits), Puits);
+            tableau[chemin.back()].set_flot(minimum + tableau[chemin.back()].get_flot(Source), Source);
+            for(long unsigned int i = chemin.size() -1 ;i > 0 ;i--)
             {
-                if(i==0)
-                {
-                    //cout<<"flot saisi dans le puits "<<minimum<<endl;
-                    cout<<"valeur flot "<<minimum <<" chemin : "<<tableau[chemin[i]].get_intensite()<<endl;
-                    tableau[chemin[i]].set_flot(minimum, Puits);
-                }
-                else if(i==chemin.size()-1)
-                {
-                    //cout<<"flot saisi dans la source "<<minimum<<endl;
-                    cout<<"valeur flot : "<<minimum <<" chemin : "<<tableau[chemin[i]].get_intensite()<<endl;
-                    tableau[chemin[i]].set_flot(minimum, Source);
-                }
-                else 
-                {
-                    tableau[chemin[i]].set_flot(minimum,voisin_orientation(i,i+1));
-                    cout<<"valeur flot : "<<minimum <<" chemin : "<<tableau[chemin[i]].get_intensite()<<endl;
-                }
+                tableau[chemin[i]].set_flot(minimum + tableau[chemin[i]].get_flot(voisin_orientation(i,i-1)),voisin_orientation(i,i-1));
+                cout<<"valeur flot : "<<minimum <<" chemin : "<<tableau[chemin[i]].get_intensite()<<endl;
+                cout<<"chemin capacite "<<tableau[chemin[i]].get_capacite(voisin_orientation(i,i-1));
             }
-
         }
-
+        k++;
+    
     }
 }
     
@@ -401,7 +394,7 @@ void graphe::remplir_tout_ces_flot()
 
 
 
-void graphe::remplir_flot()
+void Graphe::remplir_flot()
 {
 
     remplir_tout_ces_flot();
@@ -409,8 +402,36 @@ void graphe::remplir_flot()
 }
 
 
+void Graphe::modif_capacite()
+{
+   for(int i = 0 ; i<L*C ;i++)
+   {
+    if(tableau[i].get_capacite(Puits)==tableau[i].get_flot(Puits))
+    {
+        tableau[i].set_intensite(255);
+    }
+    else
+    {
+        tableau[i].set_intensite(0);
+    }
+   } 
+}
 
 
-
-
+void Graphe::creation_image()
+{
+    ofstream ofs;
+    ofs.open("creation.ascii.pgm");
+    ofs<<"P2"<<endl;
+    ofs<<C<<" "<<L<<endl;
+    ofs<<255<<endl;
+    for(int i = 0;i<C;i++)
+    {
+        for(int j = 0;j<L;j++)
+        {
+            ofs<<tableau[L*i + j].get_intensite()<< " ";
+        }
+        ofs<<endl;
+    }
+}
 

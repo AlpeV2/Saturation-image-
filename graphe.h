@@ -10,7 +10,7 @@
 
 #include<stdlib.h>
 using namespace std;
-class graphe{
+class Graphe{
 
     public : 
     int L, C; //ligne et colonnes lu par le fichier;
@@ -19,10 +19,10 @@ class graphe{
     
 
     //constructeur du graphe, grace a l'image donnée en parametre
-    graphe(const char * nomFichier);
+    Graphe(const char * nomFichier);
 
     //destructeur du graphe
-    ~graphe();
+    ~Graphe();
     
     //afficher les valeurs du graphe
     void afficher_valeur() const;
@@ -53,6 +53,9 @@ class graphe{
 
     void remplir_flot();
 
+    void modif_capacite();
+
+    void creation_image();
 
     private : 
 
